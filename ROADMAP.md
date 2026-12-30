@@ -55,13 +55,13 @@
 - **Коммит:** `feat(step-06): add id3v2 track tagging via go-taglib and cross-platform folder opener`
 
 ## Шаг 7. Поиск файлов, натуральная сортировка и основной конвейер (`internal/processor`)
-- [ ] Реализовать `internal/processor/files.go`: рекурсивный сбор поддерживаемых аудиофайлов, натуральная сортировка имён, игнорирование подпапки `Перекодировано`, сбор `InputInfo`.
-- [ ] Реализовать `internal/processor/pipeline.go`:
+- [x] Реализовать `internal/processor/files.go`: рекурсивный сбор поддерживаемых аудиофайлов, натуральная сортировка имён, игнорирование подпапки `Перекодировано`, сбор `InputInfo`.
+- [x] Реализовать `internal/processor/pipeline.go`:
   - создание подпапки `Перекодировано` рядом с исходником без изменения оригиналов;
   - обработка одиночного файла и пакетной папки (с нарезкой по паузам и без);
   - отправка событий `ProgressEvent` на русском языке;
   - корректная отмена по `context.Context` с очисткой недописанных временных файлов.
-- [ ] Написать `internal/processor/files_test.go` и интеграционный тест `internal/processor/pipeline_integration_test.go` (`//go:build integration`) на синтетическом WAV-файле из `lavfi` (включая проверку `ReadProperties`/`ReadTags` через `go.senan.xyz/taglib` и тест отмены контекста).
+- [x] Написать `internal/processor/files_test.go` и интеграционный тест `internal/processor/pipeline_integration_test.go` (`//go:build integration`) на синтетическом WAV-файле из `lavfi` (включая проверку `ReadProperties`/`ReadTags` через `go.senan.xyz/taglib` и тест отмены контекста).
 - **Проверка:** `go vet ./... && go test -race -v ./internal/... && go test -v -tags=integration ./internal/processor/...`
 - **Коммит:** `feat(step-07): implement audio processing pipeline and integration tests`
 
