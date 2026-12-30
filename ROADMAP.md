@@ -12,10 +12,10 @@
 - **Коммит:** `chore(step-01): init wails v3 project skeleton and gitignore`
 
 ## Шаг 2. Скрипты загрузки FFmpeg и подсистема `go:embed`
-- [ ] Реализовать `scripts/fetch-ffmpeg.sh` (скачивание `ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz` с `FFmpeg-Builds/FFmpeg-Builds`, извлечение только `bin/ffmpeg`, упаковка `gzip -9` в `internal/ffmpeg/bin/ffmpeg_linux_amd64.gz`, идемпотентность).
-- [ ] Реализовать `scripts/fetch-ffmpeg.ps1` (скачивание `ffmpeg-n9.1-latest-win64-gpl-9.1.zip` с `FFmpeg-Builds/FFmpeg-Builds`, извлечение только `bin/ffmpeg.exe`, упаковка в `internal/ffmpeg/bin/ffmpeg_windows_amd64.exe.gz`).
-- [ ] Реализовать `internal/ffmpeg/embed.go`, `embed_linux.go`, `embed_windows.go` (распаковка по SHA-256 в `os.UserCacheDir()/AudioBookPrep/bin/`, права `0o755` на Linux).
-- [ ] Добавить тест `internal/ffmpeg/embed_test.go`, проверяющий распаковку и повторный вызов без перезаписи.
+- [x] Реализовать `scripts/fetch-ffmpeg.sh` (скачивание `ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz` с `FFmpeg-Builds/FFmpeg-Builds`, извлечение только `bin/ffmpeg`, упаковка `gzip -9` в `internal/ffmpeg/bin/ffmpeg_linux_amd64.gz`, идемпотентность).
+- [x] Реализовать `scripts/fetch-ffmpeg.ps1` (скачивание `ffmpeg-n9.1-latest-win64-gpl-9.1.zip` с `FFmpeg-Builds/FFmpeg-Builds`, извлечение только `bin/ffmpeg.exe`, упаковка в `internal/ffmpeg/bin/ffmpeg_windows_amd64.exe.gz`).
+- [x] Реализовать `internal/ffmpeg/embed.go`, `embed_linux.go`, `embed_windows.go` (распаковка по SHA-256 в `os.UserCacheDir()/AudioBookPrep/bin/`, права `0o755` на Linux).
+- [x] Реализовать `internal/ffmpeg/embed_test.go`, проверяющий распаковку и повторный вызов без перезаписи.
 - **Проверка:** `./scripts/fetch-ffmpeg.sh && go vet ./internal/ffmpeg/... && go test -race -v ./internal/ffmpeg/...`
 - **Коммит:** `feat(step-02): add ffmpeg fetch scripts and cross-platform go:embed extractor`
 
