@@ -1,4 +1,5 @@
 # Бинарники и архивы FFmpeg
+/internal/ffmpeg/bin/*.gz
 /ffmpeg
 /ffmpeg.exe
 internal/ffmpeg/bin/ffmpeg

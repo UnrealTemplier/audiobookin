@@ -5,9 +5,9 @@
 ---
 
 ## Шаг 1. Инициализация репозитория и каркаса Wails v3
-- [ ] Создать структуру проекта на базе Wails v3 (`wails3 init -n audiobook-prep -t vanilla` или ручная настройка `go.mod` с `go 1.27`, `main.go`, `Taskfile.yml`, `build/`).
-- [ ] Настроить `.gitignore` (исключить `internal/ffmpeg/bin/*.gz`, `bin/`, `build/bin/`, `*.exe`, `*.AppImage`, `*.deb`, `*.rpm`, временные аудиофайлы).
-- [ ] Создать пустой файл-заглушку `internal/ffmpeg/bin/.gitkeep` и проверить `wails3 doctor` / наличие `go 1.27`.
+- [x] Создать структуру проекта на базе Wails v3 (`wails3 init -n audiobook-prep -t vanilla` или ручная настройка `go.mod` с `go 1.27`, `main.go`, `Taskfile.yml`, `build/`).
+- [x] Настроить `.gitignore` (исключить `internal/ffmpeg/bin/*.gz`, `bin/`, `build/bin/`, `*.exe`, `*.AppImage`, `*.deb`, `*.rpm`, временные аудиофайлы).
+- [x] Создать пустой файл-заглушку `internal/ffmpeg/bin/.gitkeep` и проверить `wails3 doctor` / наличие `go 1.27`.
 - **Проверка:** `go mod tidy && go vet ./...`
 - **Коммит:** `chore(step-01): init wails v3 project skeleton and gitignore`
 

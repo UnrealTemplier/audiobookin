@@ -1,0 +1,12 @@
+version: '3'
+
+tasks:
+  dev:
+    cmds:
+      - wails3 dev
+  build:
+    cmds:
+      - wails3 build
+  generate-bindings:
+    cmds:
+      - wails3 generate bindings
