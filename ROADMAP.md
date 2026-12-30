@@ -35,12 +35,12 @@
 - **Коммит:** `feat(step-04): add ffmpeg filter builder, process isolation and progress runner`
 
 ## Шаг 5. Алгоритм умной нарезки по паузам (`internal/ffmpeg/silence.go`)
-- [ ] Реализовать `internal/ffmpeg/silence.go`:
+- [x] Реализовать `internal/ffmpeg/silence.go`:
   - парсинг `silence_start` / `silence_end` из `stderr` фильтра `silencedetect=noise=-35dB:d=0.6`;
   - масштабирование середин пауз на `speed`;
   - выбор оптимальных точек разреза с окном `min(90s, 25% шага)`, фоллбэком без пауз и слиянием короткого хвоста (`<= 1.25 * шага`);
   - форматирование аргумента `-segment_times`.
-- [ ] Написать исчерпывающие unit-тесты `internal/ffmpeg/silence_test.go` (паузы в окне, без пауз, с `speed=1.25`, с `speed=0.85`, короткий файл, короткий хвост).
+- [x] Написать исчерпывающие unit-тесты `internal/ffmpeg/silence_test.go` (паузы в окне, без пауз, с `speed=1.25`, с `speed=0.85`, короткий файл, короткий хвост).
 - **Проверка:** `go vet ./internal/ffmpeg/... && go test -race -v ./internal/ffmpeg/...`
 - **Коммит:** `feat(step-05): implement silence detection parser and smart split calculator`
 
