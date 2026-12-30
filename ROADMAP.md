@@ -27,10 +27,10 @@
 - **Коммит:** `feat(step-03): implement config structs, validation and settings persistence`
 
 ## Шаг 4. Сборка фильтров FFmpeg и запуск процессов (`internal/ffmpeg`)
-- [ ] Реализовать `internal/ffmpeg/proc_unix.go` (`Setpgid: true` + kill `-pid`) и `internal/ffmpeg/proc_windows.go` (`HideWindow: true`).
-- [ ] Реализовать `internal/ffmpeg/filters.go`: чистую функцию сборки `-af` строго в порядке `highpass+dynaudnorm` -> `atempo` -> `volume` -> `alimiter` (только при `GainEnabled && GainDB > 0`), сборку аргументов кодирования MP3 и парсер скорости (точка/запятая).
-- [ ] Реализовать `internal/ffmpeg/runner.go`: запуск `ffmpeg` с `context.Context`, извлечение длительности из `ffmpeg -i` (без `ffprobe`), стриминг прогресса из `-progress pipe:1`.
-- [ ] Написать unit-тесты `internal/ffmpeg/filters_test.go` и `internal/ffmpeg/runner_test.go` (проверка парсинга длительности и `out_time_us`, тест `ffmpeg -version`).
+- [x] Реализовать `internal/ffmpeg/proc_unix.go` (`Setpgid: true` + kill `-pid`) и `internal/ffmpeg/proc_windows.go` (`HideWindow: true`).
+- [x] Реализовать `internal/ffmpeg/filters.go`: чистую функцию сборки `-af` строго в порядке `highpass+dynaudnorm` -> `atempo` -> `volume` -> `alimiter` (только при `GainEnabled && GainDB > 0`), сборку аргументов кодирования MP3 и парсер скорости (точка/запятая).
+- [x] Реализовать `internal/ffmpeg/runner.go`: запуск `ffmpeg` с `context.Context`, извлечение длительности из `ffmpeg -i` (без `ffprobe`), стриминг прогресса из `-progress pipe:1`.
+- [x] Написать unit-тесты `internal/ffmpeg/filters_test.go` и `internal/ffmpeg/runner_test.go` (проверка парсинга длительности и `out_time_us`, тест `ffmpeg -version`).
 - **Проверка:** `go vet ./internal/ffmpeg/... && go test -race -v ./internal/ffmpeg/...`
 - **Коммит:** `feat(step-04): add ffmpeg filter builder, process isolation and progress runner`
 
