@@ -45,12 +45,12 @@
 - **Коммит:** `feat(step-05): implement silence detection parser and smart split calculator`
 
 ## Шаг 6. Метаданные ID3v2 (`go.senan.xyz/taglib`) и именование файлов
-- [ ] Добавить зависимость `go.senan.xyz/taglib` в `go.mod`.
-- [ ] Реализовать `internal/metadata/tags.go`:
+- [x] Добавить зависимость `go.senan.xyz/taglib` в `go.mod`.
+- [x] Реализовать `internal/metadata/tags.go`:
   - генерация финальных имён файлов с ведущими нулями (`001_`, минимум 3 разряда) при `NumberPrefix == true` и без них (с суффиксом `_1`, `_2` при нарезке одного файла) при `NumberPrefix == false`;
   - обязательная запись `taglib.TrackNumber` (`1/N`, `2/N`, ...) для всех выходных MP3 через `taglib.WriteTags(..., 0)`.
-- [ ] Реализовать `internal/platform/open_unix.go` (`xdg-open`) и `internal/platform/open_windows.go` (`explorer.exe`).
-- [ ] Написать unit-тесты `internal/metadata/tags_test.go` (проверка имён для 5, 100 и 1050 треков; запись и обратное чтение `TRACKNUMBER`).
+- [x] Реализовать `internal/platform/open_unix.go` (`xdg-open`) и `internal/platform/open_windows.go` (`explorer.exe`).
+- [x] Написать unit-тесты `internal/metadata/tags_test.go` (проверка имён для 5, 100 и 1050 треков; запись и обратное чтение `TRACKNUMBER`).
 - **Проверка:** `go vet ./internal/metadata/... ./internal/platform/... && go test -race -v ./internal/metadata/...`
 - **Коммит:** `feat(step-06): add id3v2 track tagging via go-taglib and cross-platform folder opener`
 
