@@ -1,11 +1,15 @@
 package main
 
 import (
+	"embed"
 	"log"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
+
+//go:embed all:frontend
+var frontendAssets embed.FS
 
 func main() {
 	service := &Service{}
@@ -13,6 +17,9 @@ func main() {
 		Name: "AudioBookPrep",
 		Services: []application.Service{
 			application.NewService(service),
+		},
+		Assets: application.AssetOptions{
+			Handler: application.BundledAssetFileServer(frontendAssets),
 		},
 	})
 	service.app = app
