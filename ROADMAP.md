@@ -101,9 +101,9 @@
 - **Коммит:** `feat(step-10): build accessible russian frontend UI and A/B preview player`
 
 ## Шаг 11. Конфигурация упаковки Linux/Windows и GitHub Actions CI/CD
-- [ ] Настроить `build/linux/` (`.desktop`, иконка, задачи сборки `AppImage`, `.deb`, `.rpm` в `Taskfile.yml`) и `build/windows/` (иконка, автономный `AudioBookPrep.exe`).
-- [ ] Создать `.github/workflows/ci.yml` (матрица `ubuntu-latest` + `windows-latest`, Go 1.27, кэш FFmpeg, `go vet`, unit + integration тесты, `wails3 build`).
-- [ ] Создать `.github/workflows/release.yml` (релиз при `push` нового тега `v1`, `v2`, ...: тесты -> сборка Linux AppImage/deb/rpm и Windows exe -> `SHA256SUMS.txt` -> GitHub Release).
+- [x] Настроить `build/linux/` (`.desktop`, иконка, задачи сборки `AppImage`, `.deb`, `.rpm` в `Taskfile.yml`) и `build/windows/` (иконка, автономный `AudioBookPrep.exe`).
+- [x] Создать `.github/workflows/ci.yml` (матрица `ubuntu-latest` + `windows-latest`, Go 1.27, кэш FFmpeg, `go vet`, unit + integration тесты, `wails3 build`).
+- [x] Создать `.github/workflows/release.yml` (релиз при `push` нового тега `v1`, `v2`, ...: тесты -> сборка Linux AppImage/deb/rpm и Windows exe -> `SHA256SUMS.txt` -> GitHub Release).
 - **Проверка:** проверка валидности YAML, локальная сборка на Linux (`wails3 build` и `wails3 package` для Linux-форматов, если доступны инструменты упаковки) + прогон всех тестов.
 - **Коммит:** `ci(step-11): add linux/windows packaging config and github actions workflows`
 

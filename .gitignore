@@ -13,6 +13,7 @@ internal/ffmpeg/bin/ffmpeg.exe
 /bin/
 /build/bin/
 /dist/
+/wails_windows_*.syso
 *.AppImage
 *.appimage
 *.deb

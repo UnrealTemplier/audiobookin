@@ -6,7 +6,56 @@ tasks:
       - wails3 dev
   build:
     cmds:
-      - go build -tags production -o bin/audiobook-prep .
+      - cmd: wails3 task build:linux
+        platforms: [linux]
+      - cmd: wails3 task build:windows
+        platforms: [windows]
   generate-bindings:
     cmds:
       - wails3 generate bindings
+  build:linux:
+    cmds:
+      - go build -tags production,gtk3 -trimpath -buildvcs=false -o bin/AudioBookPrep .
+    env:
+      GOOS: linux
+      GOARCH: amd64
+      CGO_ENABLED: 1
+  generate:windows-resources:
+    cmds:
+      - wails3 generate syso -arch amd64 -icon build/windows/icon.ico -manifest build/windows/wails.exe.manifest -info build/windows/info.json -out wails_windows_amd64.syso
+  build:windows:
+    deps:
+      - task: generate:windows-resources
+    cmds:
+      - go build -tags production -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui" -o bin/AudioBookPrep.exe .
+    env:
+      GOOS: windows
+      GOARCH: amd64
+      CGO_ENABLED: 0
+  package:
+    cmds:
+      - cmd: wails3 task package:linux
+        platforms: [linux]
+      - cmd: wails3 task package:windows
+        platforms: [windows]
+  package:linux:
+    cmds:
+      - task: build:linux
+      - task: package:appimage
+      - task: package:deb
+      - task: package:rpm
+  package:appimage:
+    cmds:
+      - mkdir -p dist
+      - wails3 generate appimage -binary bin/AudioBookPrep -icon build/linux/appicon.png -desktopfile build/linux/AudioBookPrep.desktop -outputdir dist -builddir dist/appimage-build
+  package:deb:
+    cmds:
+      - mkdir -p dist
+      - wails3 tool package -name AudioBookPrep -format deb -config build/linux/nfpm/nfpm.yaml -out dist
+  package:rpm:
+    cmds:
+      - mkdir -p dist
+      - wails3 tool package -name AudioBookPrep -format rpm -config build/linux/nfpm/nfpm.yaml -out dist
+  package:windows:
+    deps:
+      - task: build:windows

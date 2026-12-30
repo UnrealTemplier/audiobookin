@@ -1,0 +1,14 @@
+{
+  "fixed": {
+    "file_version": "1.0.0"
+  },
+  "info": {
+    "0000": {
+      "ProductVersion": "1.0.0",
+      "CompanyName": "Аудиобукин",
+      "FileDescription": "Подготовка аудиокниг",
+      "ProductName": "Аудиобукин",
+      "Comments": "Кроссплатформенное приложение для подготовки аудиокниг"
+    }
+  }
+}

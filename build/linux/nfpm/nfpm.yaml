@@ -1,0 +1,28 @@
+name: "AudioBookPrep"
+arch: "amd64"
+platform: "linux"
+version: "1.0.0"
+section: "utils"
+priority: "optional"
+maintainer: "Аудиобукин"
+description: "Перекодирование и подготовка аудиокниг"
+vendor: "Аудиобукин"
+release: "1"
+
+contents:
+  - src: "./bin/AudioBookPrep"
+    dst: "/usr/local/bin/AudioBookPrep"
+  - src: "./build/linux/appicon.png"
+    dst: "/usr/share/icons/hicolor/128x128/apps/appicon.png"
+  - src: "./build/linux/AudioBookPrep.desktop"
+    dst: "/usr/share/applications/AudioBookPrep.desktop"
+
+depends:
+  - libgtk-3-0
+  - libwebkit2gtk-4.1-0
+
+overrides:
+  rpm:
+    depends:
+      - gtk3
+      - webkitgtk4.1

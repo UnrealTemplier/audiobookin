@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Аудиобукин
+GenericName=Подготовка аудиокниг
+Comment=Перекодирование и подготовка аудиокниг
+Exec=AudioBookPrep
+Icon=appicon
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=аудиокнига;MP3;
+StartupNotify=true

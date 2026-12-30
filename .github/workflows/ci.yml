@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+    steps:
+      - name: "Проверить исходный код"
+        uses: actions/checkout@v7.0.1
+      - name: "Настроить Go"
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27'
+          cache: true
+      - name: "Кэшировать FFmpeg"
+        uses: actions/cache@v6.1.0
+        with:
+          path: internal/ffmpeg/bin/*.gz
+          key: ffmpeg-n9.1-${{ runner.os }}
+          restore-keys: |
+            ffmpeg-n9.1-${{ runner.os }}-
+      - name: "Установить системные зависимости Wails"
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev pkg-config
+      - name: "Загрузить FFmpeg для Linux"
+        if: runner.os == 'Linux'
+        run: ./scripts/fetch-ffmpeg.sh
+      - name: "Загрузить FFmpeg для Windows"
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -File ./scripts/fetch-ffmpeg.ps1
+      - name: "Проверить Go"
+        run: go vet ./...
+        env:
+          GOFLAGS: '-tags=gtk3'
+      - name: "Запустить unit-тесты"
+        run: go test -race -v ./internal/...
+        env:
+          GOFLAGS: '-tags=gtk3'
+      - name: "Запустить интеграционные тесты"
+        run: go test -v -tags=integration,gtk3 ./...
+      - name: "Установить Wails CLI для Linux"
+        if: runner.os == 'Linux'
+        run: |
+          go install github.com/wailsapp/wails/v3/cmd/wails3@v3.2.0
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
+      - name: "Установить Wails CLI для Windows"
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          go install github.com/wailsapp/wails/v3/cmd/wails3@v3.2.0
+          $goBin = if ($env:GOPATH) { Join-Path $env:GOPATH 'bin' } else { Join-Path $HOME 'go/bin' }
+          Add-Content -Path $env:GITHUB_PATH -Value $goBin
+      - name: "Проверить сборку Wails"
+        run: wails3 build
