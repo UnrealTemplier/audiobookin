@@ -72,15 +72,15 @@
 - **Коммит:** `feat(step-08): implement 15-second A/B audio preview generator`
 
 ## Шаг 9. Сервис Wails v3 и привязка бэкенда (`service.go`, `main.go`)
-- [ ] Реализовать `service.go` как сервис Wails v3 с методами:
+- [x] Реализовать `service.go` как сервис Wails v3 с методами:
   - `LoadSettings() (config.Settings, error)` / `SaveSettings(s config.Settings) error`
   - `SelectFile() (config.InputInfo, error)` / `SelectFolder() (config.InputInfo, error)` / `InspectPath(path string) (config.InputInfo, error)`
   - `GeneratePreview(opts config.ProcessOptions, positionSec float64) (config.PreviewResult, error)`
   - `StartProcessing(opts config.ProcessOptions) error` / `CancelProcessing() error`
   - `OpenOutputFolder(path string) error`
   - `ServiceShutdown()` — отмена активной задачи и очистка ресурсов.
-- [ ] Настроить `main.go` (окно с удобными размерами, русским заголовком, поддержкой Drag-and-Drop файлов, генерацией событий прогресса `processing:progress`).
-- [ ] Сгенерировать фронтенд-биндинги (`wails3 generate bindings`).
+- [x] Настроить `main.go` (окно с удобными размерами, русским заголовком, поддержкой Drag-and-Drop файлов, генерацией событий прогресса `processing:progress`).
+- [x] Сгенерировать фронтенд-биндинги (`wails3 generate bindings`).
 - **Проверка:** `go vet ./... && go test -race ./internal/... && wails3 build`
 - **Коммит:** `feat(step-09): wire wails v3 service, dialogs, events and lifecycle shutdown`
 

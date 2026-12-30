@@ -6,7 +6,7 @@ tasks:
       - wails3 dev
   build:
     cmds:
-      - wails3 build
+      - go build -tags production -o bin/audiobook-prep .
   generate-bindings:
     cmds:
       - wails3 generate bindings
