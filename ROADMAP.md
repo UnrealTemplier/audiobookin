@@ -108,8 +108,8 @@
 - **Коммит:** `ci(step-11): add linux/windows packaging config and github actions workflows`
 
 ## Шаг 12. Финальная проверка, кросс-компиляция и документация запуска
-- [ ] Провести полный прогон: `go vet ./...`, `go test -race ./internal/...`, `go test -v -tags=integration ./...`.
-- [ ] Проверить, что приложение корректно запускается на Linux, сохраняет/восстанавливает `settings.json`, обрабатывает тестовый аудиофайл в `Перекодировано` и открывает папку через `xdg-open`.
-- [ ] Добавить краткий `README.md` на русском языке: как собрать локально на Linux/Windows и как выпустить релиз через `git tag v1 && git push origin v1`.
+- [x] Провести полный прогон: `go vet ./...`, `go test -race ./internal/...`, `go test -v -tags=integration ./...`.
+- [x] Проверить, что приложение корректно запускается на Linux, сохраняет/восстанавливает `settings.json`, обрабатывает тестовый аудиофайл в `Перекодировано` и открывает папку через `xdg-open`.
+- [x] Добавить краткий `README.md` на русском языке: как собрать локально на Linux/Windows и как выпустить релиз через `git tag v1 && git push origin v1`.
 - **Проверка:** все тесты и сборка полностью зелёные, `git status` чист.
 - **Коммит:** `docs(step-12): add readme and complete final verification`
