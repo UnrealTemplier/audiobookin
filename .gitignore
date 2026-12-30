@@ -1,0 +1,44 @@
+# Бинарники и архивы FFmpeg
+/ffmpeg
+/ffmpeg.exe
+internal/ffmpeg/bin/ffmpeg
+internal/ffmpeg/bin/ffmpeg.exe
+*.gz
+*.zip
+*.tar.xz
+*.tgz
+
+# Сборочные артефакты
+/bin/
+/build/bin/
+/dist/
+*.AppImage
+*.appimage
+*.deb
+*.rpm
+*.exe
+*.msi
+*.dmg
+
+# Временные аудиофайлы
+*.wav
+*.mp3
+*.m4a
+*.m4b
+*.ogg
+*.opus
+*.flac
+*.wma
+*.aac
+*.mp4
+*.mkv
+*.tmp
+*.part
+
+# Локальные настройки и файлы редакторов
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
