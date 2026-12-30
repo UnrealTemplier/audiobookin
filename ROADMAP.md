@@ -66,8 +66,8 @@
 - **Коммит:** `feat(step-07): implement audio processing pipeline and integration tests`
 
 ## Шаг 8. Интерактивный 15-секундный A/B предпросмотр (`internal/processor/preview.go`)
-- [ ] Реализовать `internal/processor/preview.go`: быстрая вырезка 15-секундного оригинала (`-ss` до `-i`, 128k MP3) и обработанного варианта (с активными фильтрами, скоростью, битрейтом и каналами) с возвратом `PreviewResult` в Base64.
-- [ ] Добавить интеграционный тест предпросмотра в `internal/processor/preview_integration_test.go` (`//go:build integration`).
+- [x] Реализовать `internal/processor/preview.go`: быстрая вырезка 15-секундного оригинала (`-ss` до `-i`, 128k MP3) и обработанного варианта (с активными фильтрами, скоростью, битрейтом и каналами) с возвратом `PreviewResult` в Base64.
+- [x] Добавить интеграционный тест предпросмотра в `internal/processor/preview_integration_test.go` (`//go:build integration`).
 - **Проверка:** `go vet ./... && go test -v -tags=integration ./internal/processor/...`
 - **Коммит:** `feat(step-08): implement 15-second A/B audio preview generator`
 
