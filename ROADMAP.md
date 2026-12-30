@@ -20,9 +20,9 @@
 - **Коммит:** `feat(step-02): add ffmpeg fetch scripts and cross-platform go:embed extractor`
 
 ## Шаг 3. Конфигурация и автосохранение настроек (`internal/config`)
-- [ ] Реализовать `internal/config/options.go` с точными структурами `Settings`, `ProcessOptions`, `InputInfo`, `PreviewResult`, `ProgressEvent` и функцией `DefaultSettings()` + `Validate()` из `SPEC.md`.
-- [ ] Реализовать `internal/config/store.go` — загрузка и атомарное сохранение `settings.json` в `os.UserConfigDir()/AudioBookPrep/settings.json` (с фоллбэком на дефолты при отсутствии или повреждении файла).
-- [ ] Написать полные unit-тесты `internal/config/store_test.go`.
+- [x] Реализовать `internal/config/options.go` с точными структурами `Settings`, `ProcessOptions`, `InputInfo`, `PreviewResult`, `ProgressEvent` и функцией `DefaultSettings()` + `Validate()` из `SPEC.md`.
+- [x] Реализовать `internal/config/store.go` — загрузка и атомарное сохранение `settings.json` в `os.UserConfigDir()/AudioBookPrep/settings.json` (с фоллбэком на дефолты при отсутствии или повреждении файла).
+- [x] Написать полные unit-тесты `internal/config/store_test.go`.
 - **Проверка:** `go vet ./internal/config/... && go test -race -v ./internal/config/...`
 - **Коммит:** `feat(step-03): implement config structs, validation and settings persistence`
 
